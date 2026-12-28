@@ -1,0 +1,7 @@
+# Reports list open holes in real projects. Never publish them.
+gatekeeper-*.md
+scan.json
+live.json
+.env*
+__pycache__/
+.DS_Store
