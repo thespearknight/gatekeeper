@@ -1,11 +1,11 @@
 # Suggest a check
 
-Open an issue and say:
+Have an idea for a new check? Open an issue and tell us:
 
-1. What goes wrong, in one plain sentence.
-2. How to see it in a project.
-3. What counts as a pass, and when it does not apply.
+1. What can go wrong, in one simple sentence.
+2. How to spot it in a project.
+3. What counts as a pass, and when the check does not apply.
 
-Please do not post open holes, keys or reports from real projects.
+Please do not post keys, reports or unfixed security problems from real projects.
 
-Changing a check: keep the numbers in `checklist.md` and `CHECKLIST.md` the same, then run `python3 tests/test_scan.py`.
+If you change a check, keep its number the same in `checklist.md` and `CHECKLIST.md`, then run `python3 tests/test_scan.py`.

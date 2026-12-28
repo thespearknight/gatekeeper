@@ -51,7 +51,7 @@ PATTERNS = [
     (22, None, r"Math\.random\(\)[^\n]*(?:token|code|otp|id)|(?:token|code|otp)[^\n]*Math\.random\(\)|\bnew Random\(\)[^\n]*(?:token|code|otp)", "guessable code or token"),
     (25, None, r"\b(?:TODO|FIXME|HACK|NotImplementedException|NotImplementedError)\b|(?i:\b(?:not implemented|mock data|dummy data|lorem ipsum)\b)", "unfinished part"),
     (25, None, r"catch\s*(?:\([^)]*\))?\s*\{\s*\}|except[^\n]*:\s*\n\s*pass\b", "error swallowed without a word"),
-    (25, None, r"G-XXXXXXXXXX|UA-XXXX|YOUR_[A-Z_]+|REPLACE_ME", "setting never filled in"),
+    (25, None, r"G-XXXXXXXXXX|UA-XXXX|YOUR_[A-Z_]+|REPLACE_ME", "setting was never filled in"),
     (2, None, r"(?i)\bjwt\.decode\(|algorithms?['\"]?\s*[:=]\s*\[?\s*['\"]none['\"]|verify_signature['\"]?\s*:\s*False", "login token read: is it verified too?"),
     (76, None, r"(?i)(?:fetch|axios(?:\.\w+)?|got|request|urlopen|requests\.\w+|httpx\.\w+|GetAsync)\(\s*(?:await\s+)?(?:req|request|ctx|c)\.(?:body|query|params|args|form|json|GET|POST)", "server fetches an address from the request"),
     (77, None, r"(?i)\b(?:create|update|insert|insertOne|updateOne|save|findByIdAndUpdate|set|values)\([^)\n]{0,60}\breq(?:uest)?\.(?:body|json)\s*[,)}]|\.\.\.\s*req(?:uest)?\.body\b|\bdata\s*:\s*req(?:uest)?\.body\b|Object\.assign\([^)\n]*req\.body\s*\)|\*\*\s*request\.(?:json|form|data|POST)", "whole request saved as it came"),
@@ -120,7 +120,7 @@ def secret_hits(line):
 
 
 def pieces(line, size=4000, overlap=300):
-    """Cuts very long lines, such as squeezed browser files, so that none is skipped and none takes for ever."""
+    """Cuts very long lines, such as minified browser files, so that none is skipped and none takes too long."""
     if len(line) <= size:
         return [line]
     return [line[i:i + size] for i in range(0, len(line), size - overlap)]
@@ -304,7 +304,7 @@ def main():
     if skipped:
         print("\nNot read (too big or unreadable):", ", ".join(plain(f) for f in skipped[:10]))
     if squeezed:
-        print("Very long lines (squeezed code), code patterns saw only their start:", ", ".join(plain(f) for f in squeezed[:10]))
+        print("These files have very long lines (minified code), so only the start of each line was checked for risky code:", ", ".join(plain(f) for f in squeezed[:10]))
 
 
 if __name__ == "__main__":

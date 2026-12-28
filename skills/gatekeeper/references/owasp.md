@@ -1,8 +1,8 @@
 # OWASP map
 
-OWASP is the usual standard in web security. Use this to see which checks cover each of its risks. Numbers on the right are the checks in `checklist.md`.
+OWASP publishes widely used lists of security risks. The tables below show which checks cover each risk. The numbers on the right are the check numbers in `checklist.md`.
 
-Mapped on 27 December 2026. OWASP revises these lists, so look for a newer edition at owasp.org.
+Mapped on 27 December 2026. OWASP updates these lists, so check owasp.org for a newer edition.
 
 ## OWASP Top 10:2025
 
@@ -49,4 +49,4 @@ Mapped on 27 December 2026. OWASP revises these lists, so look for a newer editi
 | LLM09 | Vector and embedding weaknesses | 86 |
 | LLM10 | Improper output handling | 85 |
 
-A row here means that a check looks at that risk. It does not mean OWASP has approved this skill.
+Each row means that at least one check looks at that risk. OWASP has not reviewed or approved this skill.

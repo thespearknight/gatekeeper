@@ -5,7 +5,7 @@ description: Launch and security check for any app, website, portal, tool or aut
 
 # Gatekeeper
 
-Nothing goes live until it passes the gate. The job is to find what could hurt the owner or the owner's users, prove it, rank it, and propose fixes. The owner usually is not a security engineer, so every finding must say in plain words what could happen.
+Nothing goes live until it passes the gate. The job is to find what could hurt the owner or the owner's users, prove it, rank it, and propose fixes. Most owners are not security engineers, so every finding must say in plain words what could happen.
 
 ## House rules
 
@@ -35,7 +35,7 @@ A project is more than its repo. Look for: code (repo, folder, or the hosting pr
 
 ### 2. Name the type
 
-Decide which apply: static website, web app with login, API, desktop app, mobile app, automation, uses AI, takes payments, stores personal data, stores children's data. This decides which checks apply. An offline desktop app has no CORS, for example. Say why whenever a check is marked "Not applicable".
+Decide which of these apply: static website, web app with login, API, desktop app, mobile app, automation, uses AI, takes payments, stores personal data, stores children's data. The type decides which checks apply. For example, an offline desktop app has no CORS. Say why whenever a check is marked "Not applicable".
 
 ### 3. Scan
 
@@ -48,7 +48,7 @@ python3 -I <skill>/scripts/live_check.py https://the-site.example --out live.jso
 
 `scan.py` covers project type, secrets in files and in Git history, risky code patterns, files that should not be in a repo, and packages (do they exist, are they pinned, known holes). `live_check.py` covers HTTPS, security headers, cookies, CORS and files that should not be public. If the workspace cannot reach the site, fetch the page with whatever web tool can, and judge the same headers by hand.
 
-If the clone is shallow, fetch the full history first. Old commits are where deleted keys hide.
+If the clone is shallow, fetch the full history first. Deleted keys often survive in old commits.
 
 **A scan hit is a lead, not a finding.** Scripts cannot tell a test key from a real one, or see a login check that sits three files away. They also miss most logic mistakes, so an empty scan is not a pass.
 
@@ -56,12 +56,12 @@ If the clone is shallow, fetch the full history first. Old commits are where del
 
 An app is not ready because it looks polished and works in the browser. The server, the database rules, the connections and the security need their own proof.
 
-Read `references/checklist.md`. Start with groups A to I and N, because a hole there stops the launch whatever the rest looks like. Then J to M and O to Q. Give each check one result:
+Read `references/checklist.md`. Start with groups A to I and N, because a serious hole there stops the launch, however good the rest looks. Then J to M and O to Q. Give each check one result:
 
 - **Pass**: you saw the protection. Name the file and line, setting, or response.
-- **Fail**: you saw the gap. Same evidence.
-- **Not applicable**: with the reason.
-- **Couldn't check**: with what is missing.
+- **Fail**: you saw the gap. Give the same kind of evidence.
+- **Not applicable**: say why.
+- **Couldn't check**: say what is missing.
 
 Never turn "I did not see a problem" into a Pass. For each lead and each Fail, open the code around it and follow the data from where a stranger can enter it to where it does damage. If something else already stops it, it is not a Fail.
 
@@ -74,7 +74,7 @@ Spend the most reading time on what scripts cannot see: whether the business rul
 - **Critical**: a stranger can take data, money or control today, a secret is public, or data can be lost for good.
 - **High**: real harm after one more ordinary event (a leaked link, a lost laptop, one bad package, one busy day), or a main journey is broken.
 - **Medium**: makes another problem worse, or breaks a law or a promise without direct loss yet.
-- **Low**: tidy-up.
+- **Low**: tidying up.
 
 Rank by what could truly happen in this project, not by how the issue is usually rated. No real users and no real data yet lowers the urgency; children's data or money raises it. Do not pad the list: three true findings beat fifteen maybes. Gaps in groups P (comfort) and Q (signs that AI built it) are always Low, except made-up numbers (115): list them together in one line at the end.
 
@@ -108,7 +108,7 @@ The file `gatekeeper-<project>.md` holds the date, the version checked (commit o
 
 ### 8. Fix, only after approval
 
-Ask which findings to fix. Fix one at a time, smallest change that closes the hole, then run the project's tests and repeat the check that failed. If a real key was exposed, replacing it at the provider comes first: deleting it from the code does not help, because the old copy still works.
+Ask which findings to fix. Fix one at a time with the smallest change that closes the hole, then run the project's tests and repeat the check that failed. If a real key was exposed, replacing it at the provider comes first: deleting it from the code does not help, because the old copy still works.
 
 Before you hand a report over, read it once as the owner: is every Fail proven, is every "Couldn't check" honest, and is it clear what to do first?
 

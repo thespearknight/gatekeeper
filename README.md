@@ -1,109 +1,109 @@
 # Gatekeeper
 
-**Gatekeeper checks an app before it goes live and tells you what could go wrong.** It reads the code, the Git history, the settings and the live site, goes through 117 checks, and shows proof for every result. You get one verdict, a ranked list of problems in plain words, and a fix for each one.
+**Gatekeeper checks your app before it goes live and tells you what could go wrong.** It reads the code, the Git history, the settings and the live site, then works through 117 checks and shows proof for each result. You get a clear verdict, a list of problems in plain words with the worst first, and a fix for each one.
 
-It is made for apps, websites, portals, tools and automations that were built with AI. AI writes code that looks finished and runs in the browser, while the login check, the backup or the spending limit is missing. Gatekeeper looks for exactly those gaps.
+It is made for apps, websites, portals, tools and automations built with AI. An AI-built app can look finished and run well in the browser while the login check, the backup or the spending limit is still missing. Gatekeeper looks for those gaps.
 
-It is a skill for Claude and for other assistants that read `SKILL.md` files.
+It works as a skill in Claude and in other AI assistants that can read `SKILL.md` files.
 
-## What it does, step by step
+## How it works
 
-1. **Finds the whole project:** code, live address, hosting settings, database, logs.
-2. **Names the type:** website, portal, desktop app, automation and so on. Checks that do not apply are left out, with the reason.
-3. **Scans it.** One script looks for keys in the code and in old Git commits, risky code, and packages that are fake or have known holes. A second script looks at the live site's HTTPS, security headers, cookies and private files left open.
-4. **Judges all 117 checks by reading the code.** Each one gets Pass, Fail, Not applicable or Couldn't check, with the file and line, the setting, or the response that proves it. A scan hit alone never counts as a problem.
-5. **Ranks the problems** by the harm they can do: Critical, High, Medium, Low.
+1. **Finds the whole project:** the code, live address, hosting settings, database and logs.
+2. **Works out what kind of project it is,** such as a website, portal, desktop app or automation. If a check does not apply, it says why.
+3. **Runs two scripts.** The first looks for exposed keys (in the code and in old Git commits), risky code, and packages that are fake or have known security holes. The second looks at the live site: HTTPS, security headers, cookies, and private files that anyone can open.
+4. **Goes through all 117 checks by reading the code.** Each check gets Pass, Fail, Not applicable or Couldn't check. A Pass or Fail comes with proof: the file and line, the setting, or the server's response. A script result alone never counts as a problem.
+5. **Ranks the problems** by how much harm they could do: Critical, High, Medium or Low.
 6. **Gives a verdict:**
-   - **FAIL**: something serious is open. Release blocked.
-   - **NOT PROVEN**: nothing serious found, but an important part could not be checked.
-   - **CONDITIONAL PASS**: only smaller items are left, and you accept them with a plan.
-   - **PASS**: good to go.
-7. **Proposes fixes and waits.** It changes nothing until you say yes, then fixes one thing at a time and checks it again.
+   - **FAIL**: there is a serious problem. Do not launch yet.
+   - **NOT PROVEN**: nothing serious was found, but something important could not be checked.
+   - **CONDITIONAL PASS**: only smaller problems are left, and you have accepted them with a date to fix each one.
+   - **PASS**: ready to launch.
+7. **Suggests fixes and waits for you.** Nothing changes until you say yes. Then it fixes one thing at a time and checks each fix.
 
-## What it is useful for
+## When to use it
 
-- **Before launch:** find out if a vibe-coded app is safe to show to real users.
-- **Before you hand over or sell:** give a client a clear list with proof.
-- **After a big change:** see if a fix opened a new hole.
-- **Before you take payments or personal data:** check prices, "paid" states, privacy, backups.
-- **When you did not write the code:** understand what a freelancer or an AI delivered.
-- **When you are not a security expert:** each problem says what could happen, where it is, and what to do.
+- **Before launch:** find out what to fix before real users arrive.
+- **Before you sell or hand over a project:** give your client a clear report with proof.
+- **After a big change:** make sure the change did not create a new problem.
+- **Before you take payments or personal data:** check prices, payment status, privacy and backups.
+- **When someone else wrote the code:** see what a freelancer or an AI really delivered.
+- **When you are not a security expert:** each problem tells you what could happen, where it is and what to do.
 
 ## What a result looks like
 
-A made-up example:
+This example is made up:
 
 ```
 Booking portal: FAIL
 Pass 66, Fail 6, Not applicable 35, Couldn't check 10
 
 1. [Critical] Anyone can read other people's bookings
-   What could happen: a customer changes the number in the address and sees
-   names and phone numbers of all customers.
+   What could happen: a customer changes the number in the web address and
+   sees other customers' names and phone numbers.
    Where: api/bookings.js, line 24
-   Fix: also ask the database for the signed-in user's id (about 10 minutes)
+   Fix: only return bookings that belong to the signed-in user (about 10 minutes)
 
 2. [High] No backup of the database
    ...
 
-Couldn't check: the payment webhook. Needs access to the payment settings.
-Next: fix 1, switch on backups, run the check again
+Couldn't check: the payment webhook. I need access to the payment settings.
+Next: fix problem 1, turn on backups, then run the check again
 ```
 
-The scan script on a small demo app with planted holes:
+This is the scan script running on a small demo app that has security mistakes in it on purpose:
 
-![Scan output that lists possible problems with check number, file and line](assets/scan.png)
+![Scan results listing possible problems, each with its check number, file and line](assets/scan.png)
 
 ## What it checks
 
-The 117 checks come in 17 groups:
+The 117 checks are sorted into 17 groups:
 
 | Group | Examples |
 | --- | --- |
-| Who can get in and see what | logins on every route, row level security, other people's records |
+| Who can get in and see what | login checks on every route, row level security, access to other people's records |
 | Doors people forget | open admin pages, public file storage, webhooks, security headers |
 | Secrets and access | keys in code, in the browser and in old Git history, test logins |
-| Mistakes AI makes | packages that do not exist, code that only looks finished |
-| Money and logic | prices changed from the browser, double payments, no spending cap |
-| Apps that use AI | prompt injection, private data sent out |
+| Mistakes AI makes | packages that do not exist, features that only look finished |
+| Money and logic | prices changed in the browser, double payments, no spending limit |
+| Apps that use AI | prompt injection, private data sent to AI companies |
 | Data and law | backups, personal data in logs, privacy policy, licences |
-| Running it | alerts, rollback, everything in one person's account |
+| Running it | alerts, rollback, everything tied to one person's account |
 | Accounts and data protection | password hashing, roles, CSRF, cookies, encryption |
 | Works as promised | business rules, main journeys, forms, phones, accessibility |
-| Code that lasts | leftovers, error handling, linting, database changes |
-| Fast and steady | load speed, paging, timeouts, behaviour when things fail |
+| Code that lasts | unused code, error handling, linting, database changes |
+| Fast and steady | load speed, paging, timeouts, what happens when a service fails |
 | Release | production build, domain and DNS |
-| Less obvious ways in | SSRF, mass assignment, answers that say too much, two buyers for the last seat, forgotten versions |
-| Safe from slips | confirm or undo for dangerous buttons, no lost work |
-| Comfort for users | command palette, bulk actions, filters, shortcuts, first run |
+| Less obvious ways in | SSRF, mass assignment, responses that reveal too much, two buyers for the last seat, forgotten versions |
+| Safe from slips | confirm or undo on risky buttons, no lost work |
+| Comfort for users | quick search for actions, bulk actions, filters, shortcuts, first-time setup |
 | Signs that AI built it | glowing blobs, sparkles, empty words, made-up numbers |
 
-The comfort checks and the signs that AI built it are rated Low and never block a launch. The one exception is made-up numbers, because those mislead people.
+The last two groups, comfort and signs that AI built it, are rated Low and never block a launch. Made-up numbers are the one exception, because they mislead people.
 
-The full list is in [`checklist.md`](skills/gatekeeper/references/checklist.md). [`owasp.md`](skills/gatekeeper/references/owasp.md) maps the checks to three OWASP lists: the Top 10:2025, the API Security Top 10 2023 and the Top 10 for LLM Applications 2026.
+See [`checklist.md`](skills/gatekeeper/references/checklist.md) for the full list. [`owasp.md`](skills/gatekeeper/references/owasp.md) shows how the checks match three lists of common security risks from OWASP: the Top 10:2025, the API Security Top 10 2023 and the Top 10 for LLM Applications 2026.
 
 ## Install
 
-**Claude Code**: run these two commands in your terminal.
+**Claude Code:** run these two commands in your terminal.
 
     claude plugin marketplace add thespearknight/gatekeeper
     claude plugin install gatekeeper@thespearknight-skills
 
-Start a new session and type `/gatekeeper:gatekeeper`, or just ask "is this safe to launch?". To get a newer version later: `claude plugin update gatekeeper@thespearknight-skills`.
+Then start a new session and type `/gatekeeper:gatekeeper`, or just ask "is this safe to launch?". To update it later, run `claude plugin update gatekeeper@thespearknight-skills`.
 
-Without the plugin system, copy `skills/gatekeeper` into `~/.claude/skills/`, or run `npx skills add thespearknight/gatekeeper`.
+If you do not use plugins, copy `skills/gatekeeper` into `~/.claude/skills/`, or run `npx skills add thespearknight/gatekeeper`.
 
-**Claude app**: zip the folder `skills/gatekeeper` and upload it where you manage your skills.
+**Claude app:** zip the `skills/gatekeeper` folder and upload it on the page where you manage your skills.
 
-## No Claude? Use the tick list
+## No Claude? Use the checklist
 
-[`CHECKLIST.md`](CHECKLIST.md) has all 117 checks as yes-or-no questions. Go through it yourself, or give the file to the AI tool that built your app and say:
+[`CHECKLIST.md`](CHECKLIST.md) has all 117 checks as yes-or-no questions. You can go through it yourself, or give the file to the AI tool that built your app and say:
 
 > Go through this checklist for my app. Answer each question with yes, no, not applicable or could not check, and show the file and line that proves it. Start with part 1. Change nothing yet.
 
-## Use
+## How to use it
 
-Ask for it in your own words:
+Ask in your own words, for example:
 
 > Run gatekeeper on this project.
 >
@@ -113,26 +113,26 @@ Ask for it in your own words:
 >
 > Run gatekeeper again and show what is fixed.
 
-The two scripts also run without an assistant. They need Python 3.8 or newer and nothing else:
+You can also run the two scripts on their own. They only need Python 3.8 or newer:
 
     python3 -I skills/gatekeeper/scripts/scan.py path/to/project
     python3 -I skills/gatekeeper/scripts/live_check.py https://your-site.example
 
-A script hit is a place to look, not a proven problem. The judging is the assistant's job, and yours.
+The scripts show you where to look. You or your assistant still have to check whether each result is a real problem.
 
 ## Good to know
 
-- **Only check projects that you own or may test.** The live check sends ordinary page requests: no logins, no forms, no attack strings.
-- **Privacy.** `scan.py` looks up package names and versions at npm, PyPI, NuGet and osv.dev. Use `--no-net` if your package names are private. Your code is never sent by the scripts. Secrets are masked in the output.
-- **Keep reports private.** A report lists open holes. The `.gitignore` here leaves them out.
-- **It is not a hacking tool.** It does not guess passwords, submit forms, send attacks or load a site with traffic.
-- **It lowers risk. It does not prove that a project is safe.** For money, health or a lot of personal data, also ask a human security tester.
+- **Only check projects you own or have permission to test.** The live check sends simple page requests and tries a few common addresses where private files get left open. It does not log in, submit forms or send attacks.
+- **Privacy.** `scan.py` looks up package names and versions at npm, PyPI, NuGet and osv.dev. If your package names are private, add `--no-net` to turn this off. The scripts never send your code anywhere, and they mask secrets in the results.
+- **Keep reports private.** A report lists security problems that are still open. This repo's `.gitignore` keeps reports out of Git.
+- **It is not a hacking tool.** It does not guess passwords, send attacks or flood a site with traffic.
+- **It lowers your risk, but it cannot prove that a project is safe.** If your app handles money, health data or a lot of personal data, have a human security tester check it too.
 
 ## Test
 
     python3 tests/test_scan.py
 
-It builds a small app with planted holes and a clean one, and checks that the scan finds the first and stays quiet on the second.
+The test makes two small apps: one with security mistakes added on purpose, and one without. The scan must find the mistakes in the first and report nothing in the second.
 
 ## Licence
 

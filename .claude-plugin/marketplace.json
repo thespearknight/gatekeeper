@@ -8,7 +8,7 @@
     {
       "name": "gatekeeper",
       "source": "./",
-      "description": "Checks an AI-built app, website, portal or automation before it goes live. Runs 117 checks on security, data, payments, AI risks, working features, code, speed and release, shows proof for each result, ranks the problems in plain words and proposes fixes. Changes nothing without your approval."
+      "description": "Checks an AI-built app, website, portal or automation before it goes live. Runs 117 checks on security, data, payments, AI risks, working features, code, speed and release, shows proof for each result, explains the problems in plain words with the worst first, and suggests fixes. Changes nothing without your approval."
     }
   ]
 }

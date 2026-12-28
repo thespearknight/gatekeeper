@@ -1,4 +1,4 @@
-"""Builds one app with planted holes and one clean app, then checks what the scan says about them."""
+"""Makes two small apps, one with security mistakes added on purpose and one without, then checks what the scan reports for each."""
 import json, os, subprocess, sys, tempfile
 
 SCRIPTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skills", "gatekeeper", "scripts")
@@ -71,8 +71,8 @@ with tempfile.TemporaryDirectory() as tmp:
     result, printed = scan(bad, os.path.join(tmp, "bad.json"))
     found = {l["check"] for l in result["leads"]}
     missing = {1, 2, 3, 5, 6, 7, 8, 19, 20, 25, 28, 36, 43, 45, 58, 61, 63, 71, 76, 77, 78, 79, 81, 84, 101, 102, 107, 117} - found
-    assert not missing, "planted holes not found: %s" % sorted(missing)
-    assert any(l["file"] == "app.min.js" and l["check"] == 20 for l in result["leads"]), "key inside squeezed code not found"
+    assert not missing, "the scan missed these planned mistakes: %s" % sorted(missing)
+    assert any(l["file"] == "app.min.js" and l["check"] == 20 for l in result["leads"]), "key inside minified code not found"
     assert any(h["file"] == ".env" for h in result["history"]["hits"]), "key in old history not found"
     assert ".env" in result["history"]["sensitive_files_deleted_later"]
     assert AWS not in printed + json.dumps(result) and STRIPE not in printed + json.dumps(result), "a secret was printed"
@@ -98,7 +98,7 @@ assert numbers == list(range(1, 118)), "the checklist does not run from 1 to 117
 with open(os.path.join(REF, "owasp.md"), encoding="utf8") as f:
     text = f.read()
 
-# All OWASP risks lead to checks, and the tick list holds exactly the same checks as the skill.
+# All OWASP risks lead to checks, and CHECKLIST.md has exactly the same checks as the skill.
 owasp = re.findall(r"^\| ((?:A|API|LLM)\d+) \| [^|]+ \| ([\d, ]+) \|$", text, re.M)
 assert len(owasp) == 30 and all(int(n) in numbers for _, b in owasp for n in b.split(","))
 with open(os.path.join(REF, "checklist.md"), encoding="utf8") as f:

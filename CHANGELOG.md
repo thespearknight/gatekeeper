@@ -2,4 +2,4 @@
 
 ## 1.0.0
 
-First release: 117 checks in 17 groups, 20 of them must-see. Full, quick and repeat runs. A scan script, a live-site script and a tick list for people without Claude.
+First release. It has 117 checks in 17 groups, and 20 of them are marked as must-see. You can do a full, quick or repeat run. It also comes with a scan script, a script that checks the live site, and a checklist for people who do not use Claude.

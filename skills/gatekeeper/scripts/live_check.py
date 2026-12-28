@@ -36,7 +36,7 @@ def judge(headers, page, body=""):
         script = next((d for d in csp.split(";") if d.strip().startswith("script-src")), next((d for d in csp.split(";") if d.strip().startswith("default-src")), ""))
         meta = re.search(r"<meta[^>]+Content-Security-Policy[^>]+script-src([^;>]*)", body, re.I)  # a second policy in the page counts too
         strict = lambda rule: "'unsafe-inline'" not in rule and "*" not in rule.split()
-        add(18, strict(script) or bool(meta and strict(meta.group(1))), "Content-Security-Policy blocks strange scripts (look for a second policy inside the page)")
+        add(18, strict(script) or bool(meta and strict(meta.group(1))), "Content-Security-Policy blocks unknown scripts (also look for a second policy inside the page)")
     add(18, h.get("x-content-type-options", "").lower() == "nosniff", "X-Content-Type-Options")
     add(18, "frame-ancestors" in csp or "x-frame-options" in h, "cannot be hidden inside another site's page")
     add(18, "referrer-policy" in h, "Referrer-Policy")
@@ -77,7 +77,7 @@ def main():
             sys.exit("Could not reach the site from here (%s). Fetch the page with another tool and use --headers." % e)
         try:
             status, headers, _ = fetch("http://" + u.netloc + "/", follow=False)
-            results.append({"check": 8, "ok": status in (301, 302, 307, 308) and (headers.get("Location") or "").startswith("https://"), "page": "/", "text": "http address moves to https"})
+            results.append({"check": 8, "ok": status in (301, 302, 307, 308) and (headers.get("Location") or "").startswith("https://"), "page": "/", "text": "http address redirects to https"})
         except OSError:
             results.append({"check": 8, "ok": None, "page": "/", "text": "http address did not answer"})
         for path, proof in PRIVATE:
