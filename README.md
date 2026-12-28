@@ -1,3 +1,5 @@
+<img src=".claude-plugin/icon.png" alt="Gatekeeper icon: a gate with a keyhole" width="120">
+
 # Gatekeeper
 
 **Gatekeeper checks your app before it goes live and tells you what could go wrong.** It reads the code, the Git history, the settings and the live site, then works through 117 checks and shows proof for each result. You get a clear verdict, a list of problems in plain words with the worst first, and a fix for each one.
