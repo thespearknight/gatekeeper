@@ -1,5 +1,9 @@
 # Changes
 
+## 1.1.0
+
+New feature card: Yes or No, with proof, for 20 features that people expect from a good app. Gatekeeper can add the missing ones after you say yes. You can also ask for the card on its own.
+
 ## 1.0.1
 
 Simpler, clearer wording in all the guides and checklists, and a new icon. The 117 checks and the scan rules are the same.

@@ -1,6 +1,6 @@
 ---
 name: gatekeeper
-description: Launch and security check for any app, website, portal, tool or automation, above all ones built with AI. Runs 117 checks (logins, data access, secrets, payments, AI risks, backups, privacy, working features, code quality, speed, release), ranks what is broken and proposes fixes for approval. Use before a project goes live, is shared or sold, after a big change, or when the user says gatekeeper, security check, loopholes, audit, "is this safe" or "ready to launch".
+description: Launch and security check for any app, website, portal, tool or automation, above all ones built with AI. Runs 117 checks (logins, data access, secrets, payments, AI risks, backups, privacy, working features, code quality, speed, release), ranks what is broken and proposes fixes for approval. Also gives a yes-or-no report card of 20 features people expect (autosave, filters, 404 page, mobile layout and more) and adds the missing ones. Use before a project goes live, is shared or sold, after a big change, or when the user says gatekeeper, security check, loopholes, audit, "is this safe", "ready to launch", "report card" or "which features are missing".
 ---
 
 # Gatekeeper
@@ -19,11 +19,12 @@ These keep the check from causing the harm it looks for.
 6. **Blocked means blocked.** If access is refused, do not look for a back way in. Mark the check "Couldn't check" and name what would unlock it.
 7. **Follow the project's own rules file** (CLAUDE.md, AGENTS.md) where it limits what may be done.
 
-## Three ways to run it
+## Four ways to run it
 
-- **Full** (default): all 117 checks.
+- **Full** (default): all 117 checks and the feature card.
 - **Quick**, when the owner asks for a fast look: only the 20 must-see checks (★). Say clearly that 97 checks were left out. A quick run can end in FAIL or NOT PROVEN, never in PASS.
-- **Again**, when an earlier `gatekeeper-<project>.md` exists: read it first, recheck every open item and everything that changed since that version, and show what is fixed, still open and new.
+- **Again**, when an earlier `gatekeeper-<project>.md` exists: read it first, recheck every open item and everything that changed since that version, and show what is fixed, still open and new. Update the feature card too.
+- **Card only**, when the owner asks for the report card or the missing features: only the 20 features. Say clearly that this is not a security check, and give no verdict.
 
 Many owners have never seen the code. Use everyday words, explain a technical term in a few words the first time, and give one next step at a time.
 
@@ -69,6 +70,8 @@ Group J needs the app to run. Use a copy or a test version with made-up data. If
 
 Spend the most reading time on what scripts cannot see: whether the business rules are the right ones, who may read or change which record, where prices and "paid" states come from, what happens on a double click, and what an AI agent is allowed to do.
 
+**Then fill in the feature card.** If the project has screens, read `references/features.md` and answer Yes, No, Not needed or Couldn't check for each of the 20 features, with proof. In a quick run, leave the card out unless the owner asks for it.
+
 ### 5. Rank
 
 - **Critical**: a stranger can take data, money or control today, a secret is public, or data can be lost for good.
@@ -104,11 +107,24 @@ Couldn't check: what, and what would unlock it
 Next: 1 to 3 actions
 ```
 
-The file `gatekeeper-<project>.md` holds the date, the version checked (commit or deployment), all 117 results with evidence, and the limits of the check.
+Below it, always show the whole feature card in the chat, all 20 rows, even when the rest is short:
+
+```
+Feature card: 13 Yes, 4 No, 3 Not needed
+
+| No. | Feature | Answer | Proof, or what is missing |
+| 1 | Optimistic updates | Yes | likes.js:40, goes back on error |
+| 4 | Debouncing | No | search calls the server on every key |
+| 16 | Referral page | Not needed | internal tool |
+```
+
+The file `gatekeeper-<project>.md` holds the date, the version checked (commit or deployment), all 117 results with evidence, the feature card, and the limits of the check.
 
 ### 8. Fix, only after approval
 
 Ask which findings to fix. Fix one at a time with the smallest change that closes the hole, then run the project's tests and repeat the check that failed. If a real key was exposed, replacing it at the provider comes first: deleting it from the code does not help, because the old copy still works.
+
+**Missing features** come after the open Critical and High problems. Follow "Adding what is missing" in `references/features.md`: get one yes, add them one at a time, try each one, then show the card again with before and after.
 
 Before you hand a report over, read it once as the owner: is every Fail proven, is every "Couldn't check" honest, and is it clear what to do first?
 

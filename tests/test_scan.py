@@ -108,4 +108,10 @@ with open(os.path.join(SCRIPTS, "..", "..", "..", "CHECKLIST.md"), encoding="utf
 ticks = lambda part: [int(n) for n in re.findall(r"^- \[ \] \*\*(\d+)\*\* ", part, re.M)]
 assert set(ticks(first)) == must and sorted(ticks(first) + ticks(second)) == numbers, "CHECKLIST.md and checklist.md differ"
 
+# The feature card has all 20 features, and each one leads to checks that exist.
+with open(os.path.join(REF, "features.md"), encoding="utf8") as f:
+    card = re.findall(r"^\| (\d+) \| [^|]+ \| [^|]+ \| [^|]+ \| ([\d, ]+) \|$", f.read(), re.M)
+assert [int(n) for n, _ in card] == list(range(1, 21)), "the feature card does not run from 1 to 20"
+assert all(int(n) in numbers for _, b in card for n in b.split(",")), "the feature card names a check that does not exist"
+
 print("All checks passed")

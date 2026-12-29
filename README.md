@@ -20,7 +20,8 @@ It works as a skill in Claude and in other AI assistants that can read `SKILL.md
    - **NOT PROVEN**: nothing serious was found, but something important could not be checked.
    - **CONDITIONAL PASS**: only smaller problems are left, and you have accepted them with a date to fix each one.
    - **PASS**: ready to launch.
-7. **Suggests fixes and waits for you.** Nothing changes until you say yes. Then it fixes one thing at a time and checks each fix.
+7. **Fills in a feature card:** Yes or No for 20 features that people expect from a good app.
+8. **Suggests fixes and waits for you.** Nothing changes until you say yes. Then it fixes one thing at a time and checks each fix. It can add the missing features in the same way.
 
 ## When to use it
 
@@ -84,6 +85,21 @@ The last two groups, comfort and signs that AI built it, are rated Low and never
 
 See [`checklist.md`](skills/gatekeeper/references/checklist.md) for the full list. [`owasp.md`](skills/gatekeeper/references/owasp.md) shows how the checks match three lists of common security risks from OWASP: the Top 10:2025, the API Security Top 10 2023 and the Top 10 for LLM Applications 2026.
 
+## The feature card
+
+For any project with screens, you also get a report card with proof for each answer. This part of one is made up:
+
+| No. | Feature | Answer | Proof, or what is missing |
+| --- | --- | --- | --- |
+| 4 | Debouncing | No | the search calls the server on every key |
+| 9 | Autosave | Yes | `editor.js`, line 88 |
+| 16 | Referral page | Not needed | this is an internal tool |
+| 17 | Custom 404 page | No | unknown addresses show a blank page |
+
+Say yes, and it adds the missing features one at a time, tries each one, and shows you the card again. The card covers optimistic updates, skeleton loaders, loading and empty states, debouncing, throttling, command palette, steady menu, keyboard shortcuts, autosave, bulk actions, form validation, reusable tables, filters, plan labels, onboarding questions, referral page, 404 page, mobile layout, protection for risky actions and error recovery. See [`features.md`](skills/gatekeeper/references/features.md) for what counts as a Yes.
+
+A missing feature does not block the launch by itself.
+
 ## Install
 
 **Claude Code:** run these two commands in your terminal.
@@ -114,6 +130,8 @@ Ask in your own words, for example:
 > Run a quick gatekeeper check.
 >
 > Run gatekeeper again and show what is fixed.
+>
+> Show me the gatekeeper report card and add the missing features.
 
 You can also run the two scripts on their own. They only need Python 3.8 or newer:
 
